@@ -3,160 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alethira OS</title>
-<meta name="description" content="Alethira OS macht ehrliche Apps aus Hofheim am Taunus: für Android und den Browser, lokal, ohne Abo, ohne Datenhunger.">
-<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Alethira OS – Apps aus Hofheim am Taunus</title>
+<meta name="description" content="Alethira OS macht Android-Apps, die lokal arbeiten, einmal kosten und ohne Werbung auskommen: Haushaltsbuch, Survival Pantry, Sotto und HOTVIBE.">
+<meta property="og:title" content="Alethira OS – Apps, die nichts verbergen">
+<meta property="og:description" content="Android-Apps aus Hofheim am Taunus: lokal, ohne Abo, ohne Werbung.">
+<meta property="og:image" content="https://alethira.de/img/pantry-0.webp">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations')}
-/* VOICE a small independent studio: calm, exact, a little proud
-   IDEA Aletheia read as "Lichtung": a clearing in the Taunus forest where light falls through; the site is the OS itself
-   PICTURE a working Alethira OS phone standing in a shaft of light; every app opens on it as a live demo
-   COLOUR fir #0f2e25, moss #2e6a50, clearing white #f6f8f3, mist #dfe8e1, sunbeam #ffd84d
-   TYPE Archivo only: expanded 125 / 850 for display, normal width for text
-   LAYOUT hero: name huge across the top, phone in the light below-right; apps: list left, sticky phone right; phone: stacked */
-:root{color-scheme:light dark;--fir:#0f2e25;--moss:#2e6a50;--sun:#ffd84d;--mist:light-dark(#dfe8e1,#1d3d33);--bg:light-dark(#f6f8f3,#0b2019);--ink:light-dark(#0f2e25,#e8efe9);--soft:light-dark(#4a6358,#a8bcb1);--line:light-dark(#cbd8ce,#24463b);--paper:light-dark(#ffffff,#10291f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
-h1,h2,h3{margin:0;font-stretch:125%;font-weight:850;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
-h2{font-size:clamp(36px,5vw,64px)}
-h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(64px,9vw,128px)}
-
-.top{position:absolute;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px max(5vw,16px);color:#e8efe9}
-.top .mark{display:flex;gap:10px;align-items:center;font-weight:800;font-stretch:125%;text-decoration:none;letter-spacing:-.02em}
-.top ul{display:flex;gap:6px 26px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-.top ul a{text-decoration:none;opacity:.8}
-.top ul a:hover{opacity:1}
-
-.hero{position:relative;background:var(--fir);color:#e8efe9;overflow:hidden;isolation:isolate}
-.rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.rays polygon{fill:var(--sun)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 64px;align-items:end;padding-top:clamp(120px,14vw,180px);padding-bottom:clamp(48px,6vw,80px)}
-.hero h1{grid-column:1/-1;font-size:clamp(64px,13.5vw,196px);letter-spacing:-.055em;line-height:.86;color:#f6f8f3}
-.hero h1 span{display:block;font-stretch:62%;font-weight:400;letter-spacing:-.02em;font-size:.34em;line-height:1.1;color:#b9cdbf;margin-top:.25em}
-.intro{align-self:start;max-width:30em;padding-bottom:64px}
-.intro p{font-size:19px;color:#c9d8cd}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:650;text-decoration:none;border:0;cursor:pointer}
-.btn.sun{background:var(--sun);color:var(--fir)}
-.btn.sun:hover{background:#ffe680}
-.btn.line{border:1.5px solid currentColor;background:none}
-.hero .stage{position:relative;z-index:2}
-
-.phone{width:300px;height:620px;border-radius:48px;background:#06140f;padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1.5px #2b4a3f;flex:none}
-.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#123d31;color:#f1f5f1;font-size:14px;font-stretch:100%}
-.sbar{display:flex;justify-content:space-between;padding:14px 22px 0;font-size:12px;font-weight:600}
-.home,.view{position:absolute;inset:34px 0 0;padding:14px 18px 20px;transition:opacity .35s,transform .35s}
-.home{background:radial-gradient(120% 70% at 30% 0%,#2e6a50 0%,#123d31 60%)}
-.home h4{margin:18px 4px 2px;font-size:30px;font-stretch:125%;font-weight:850;letter-spacing:-.04em;line-height:1}
-.home .sub{margin:0 4px;color:#b9cdbf;font-size:13px}
-.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;margin-top:30px}
-.icons button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;cursor:pointer;font-size:10.5px;color:#dfe8e1}
-.icons svg{width:52px;height:52px;border-radius:15px}
-.icons button:active svg{transform:scale(.92)}
-.dock{position:absolute;left:14px;right:14px;bottom:18px;padding:12px;border-radius:24px;background:rgba(255,255,255,.1);font-size:12.5px;color:#dfe8e1;line-height:1.4}
-.dock b{color:var(--sun)}
-.view{background:var(--vbg,#f6f8f3);color:var(--vink,#0f2e25);opacity:0;transform:scale(.94);pointer-events:none;overflow:auto}
-.phone.open .view{opacity:1;transform:none;pointer-events:auto}
-.phone.open .home{opacity:0;transform:scale(1.04)}
-.vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.back{background:none;border:0;padding:8px 0;cursor:pointer;font-weight:650;font-size:14px}
-.vt{font-weight:800;font-stretch:115%;font-size:20px;letter-spacing:-.02em;margin-bottom:12px;line-height:1.1}
-.big{font-size:38px;font-weight:850;font-stretch:115%;letter-spacing:-.04em;line-height:1}
-.muted{opacity:.65;font-size:12.5px}
-.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.bar{height:8px;border-radius:4px;background:rgba(0,0,0,.08);margin:4px 0 10px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
-.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--acc);color:#fff;white-space:nowrap}
-.pill{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;border-radius:14px;border:2px solid #3a2a62;background:#22163d;color:#fff;cursor:pointer;font-weight:600}
-.pill.ok{background:#1f9e7a;border-color:#21e6d8}
-.pill.no{background:#7a1840;border-color:#ff2d9a}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.note{font-size:11px;opacity:.55;margin-top:12px}
-
-.apps{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.apps .lead{color:var(--soft);max-width:34em;margin:20px 0 32px}
-.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.filter button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:550}
-.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.list{list-style:none;margin:0;padding:0}
-.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 18px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 12px;cursor:pointer;border-radius:0}
-.item:hover,.item[aria-current=true]{background:var(--mist)}
-.item svg{width:56px;height:56px;border-radius:16px;grid-row:span 2}
-.item b{font-stretch:115%;font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.15}
-.item .d{grid-column:2/4;color:var(--soft);font-size:15.5px;line-height:1.45}
-.item .st{font-size:13.5px;font-weight:650;white-space:nowrap;text-align:right}
-.item .st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
-.side{position:sticky;top:32px;display:grid;gap:14px;justify-items:center}
-.side .cap{font-size:14px;color:var(--soft);text-align:center;max-width:280px}
-.side .cap a{font-weight:650;color:var(--ink)}
-
-.vow{background:var(--fir);color:#e8efe9}
-.vow .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px}
-.vow h3{font-size:clamp(26px,2.6vw,34px);color:var(--sun);margin-bottom:14px}
-.vow p{color:#c9d8cd}
-.vow .q{max-width:20em;font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-stretch:100%;font-weight:450;letter-spacing:-.01em;margin-top:24px;color:#dfe8e1}
-
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;align-items:start}
-.steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);font-stretch:125%;font-weight:850;font-size:44px;line-height:1;color:var(--moss)}
-.steps b{display:block;font-size:19px}
-.steps span{color:var(--soft)}
-form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);background:var(--paper);border-radius:28px;border:1px solid var(--line)}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:16px Archivo,sans-serif;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:120px;resize:vertical}
-form .btn{background:var(--fir);color:#f6f8f3;justify-self:start}
-:root[data-theme=dark] form .btn{background:var(--sun);color:var(--fir)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) form .btn{background:var(--sun);color:var(--fir)}}
-.out{font-size:15px;color:var(--soft)}
-.out a{font-weight:650;color:var(--ink)}
-
-.about{background:var(--mist)}
-.about .split{align-items:center}
-.about svg{width:100%;height:auto;border-radius:28px;display:block}
-.about p{font-size:18px;margin-top:18px;max-width:34em}
-
-.faq details{border-top:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:650;font-size:18px;min-height:30px}
-.faq p{margin-top:8px;color:var(--soft)}
-.contact .mail{font-size:clamp(26px,3vw,38px);font-weight:850;font-stretch:115%;letter-spacing:-.03em;margin-top:24px;overflow-wrap:anywhere}
-
-footer{background:var(--fir);color:#b9cdbf;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:64px}
-footer h3{color:#f6f8f3;font-size:18px;margin-bottom:12px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{color:#f6f8f3}
-footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;border-top:1px solid #24463b}
-
-@keyframes beam{from{opacity:0}to{opacity:1}}
-@keyframes boot{from{opacity:0}to{opacity:1}}
-.rays g{animation:beam 2.2s ease-out both}
-.hero .sbar,.hero .home{animation:boot .9s .9s ease-out both}
-@media(prefers-reduced-motion:reduce){.rays g,.hero .sbar,.hero .home{animation:none}.home,.view{transition:none}html{scroll-behavior:auto}}
-
-@media(max-width:980px){.apps{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.vow .grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.split,footer .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .stage{justify-self:center}.intro{padding-bottom:0}}
-@media(max-width:560px){.hero .wrap{padding-top:150px}.top ul{margin:0;width:100%;gap:4px 18px;font-size:15px}.item{grid-template-columns:48px minmax(0,1fr);padding:16px 4px}.item svg{width:48px;height:48px}.item .st{grid-column:2;text-align:left}.item .d{grid-column:1/-1}.phone{width:280px;height:580px}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip" href="#apps">Zu den Apps springen</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#ffd84d"/><path d="M9 31 20 9l11 22" fill="none" stroke="#0f2e25" stroke-width="3.6" stroke-linejoin="round"/><path d="M14.5 31h11" stroke="#0f2e25" stroke-width="3.6"/></symbol>
- <symbol id="i-haus" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2f5bd3"/><rect x="14" y="34" width="8" height="16" rx="2" fill="#fff" opacity=".55"/><rect x="28" y="26" width="8" height="24" rx="2" fill="#fff" opacity=".8"/><rect x="42" y="16" width="8" height="34" rx="2" fill="#fff"/><circle cx="46" cy="11" r="4" fill="#ffd84d"/></symbol>
- <symbol id="i-hv" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b0f21"/><path d="M32 10c4 13 19 20 19 38a19 19 0 0 1-38 0c0-9 5.5-15 9.5-18.7 1.1 7.3 5.5 11.3 9.5 11.3 0-11.3-4-21.6 0-30.6z" fill="#ff5468"/><path d="M32 39c2.6 6.6 9.5 9.2 9.5 16.8a9.5 9.5 0 0 1-19 0c0-5.5 4-8.4 5.5-10.6 1.1 3.3 2.9 4.8 4 4.8 0-4.4-1.5-7.3 0-11z" fill="#ffb48f"/></symbol>
- <symbol id="i-pantry" viewBox="0 0 64 64"><rect width="64" height="64" fill="#3d6b4f"/><rect x="20" y="13" width="24" height="7" rx="2" fill="#e9c46a"/><path d="M18 23h28v23a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#fff"/><path d="M18 36h28v10a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#ff8a5b"/></symbol>
- <symbol id="i-sotto" viewBox="0 0 64 64"><rect width="64" height="64" fill="#b4466a"/><rect x="16" y="13" width="30" height="39" rx="4" fill="#fff"/><rect x="16" y="13" width="7" height="39" rx="3" fill="#f3c6d4"/><path d="M28 23h12M28 29h12M28 35h8" stroke="#b4466a" stroke-width="2.4" stroke-linecap="round"/><path d="M42 44l8-14 2 2-7 14z" fill="#ffd84d"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4L13.4 12z" fill="currentColor" opacity=".75"/><path d="m16.4 15-3-3 3-3 3.6 2c1 .6 1 1.4 0 2z" fill="currentColor"/><path d="M4.5 21.2c.4.4 1 .4 1.7 0l10.2-6.2-3-3z" fill="currentColor" opacity=".9"/><path d="M4.5 2.8 13.4 12l3-3L6.2 2.8c-.7-.4-1.3-.4-1.7 0" fill="currentColor" opacity=".6"/></symbol>
  <symbol id="i-fahrt" viewBox="0 0 64 64"><rect width="64" height="64" fill="#12866f"/><path d="M22 56 30 10h4l8 46" fill="#1f3b36"/><path d="M32 16v6M32 28v6M32 40v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="47" cy="19" r="8" fill="#fff"/><circle cx="47" cy="19" r="3.2" fill="#12866f"/></symbol>
  <symbol id="i-zap" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1a0f2e"/><circle cx="32" cy="32" r="20" fill="none" stroke="#ff2d9a" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#21e6d8" stroke-width="2" opacity=".7"/><path d="M35 12 21 35h10l-3 17 15-24H33z" fill="#ffe14d"/></symbol>
  <symbol id="i-nimbo" viewBox="0 0 64 64"><rect width="64" height="64" fill="#4aa3ff"/><circle cx="40" cy="24" r="9" fill="#ffd84d"/><path d="M18 46a9 9 0 0 1 2-17.8A12 12 0 0 1 43 32a7 7 0 0 1 1 14z" fill="#fff"/></symbol>
@@ -164,196 +24,203 @@ footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wra
  <symbol id="i-fam" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ff8a3d"/><path d="M12 32 32 14l20 18v20H12z" fill="#fff"/><path d="M32 46c-7-4-9-8-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 11z" fill="#ff5b35"/></symbol>
 </defs></svg>
 
-<header class="hero" id="start">
+<header class="wrap">
  <nav class="top" aria-label="Hauptnavigation">
-  <a class="mark" href="#start"><svg width="32" height="32"><use href="#logo"/></svg>Alethira OS</a>
-  <ul><li><a href="#apps">Apps</a></li><li><a href="#versprechen">Versprechen</a></li><li><a href="#testen">Testen</a></li><li><a href="#studio">Studio</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <a class="mark" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>Alethira OS</a>
+  <ul><li><a href="#apps">Apps</a></li><li><a href="#grundsaetze">Grundsätze</a></li><li><a href="#testen">Testen</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="impressum/">Impressum</a></li></ul>
  </nav>
- <svg class="rays" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g>
-  <polygon points="760,0 900,0 1260,900 960,900" opacity=".10"/>
-  <polygon points="930,0 990,0 1330,900 1200,900" opacity=".07"/>
-  <polygon points="640,0 700,0 980,900 860,900" opacity=".05"/>
-  <polygon points="1040,0 1180,0 1440,640 1440,900 1340,900" opacity=".06"/>
- </g></svg>
- <div class="wrap">
-  <h1>Alethira OS<span>Ehrliche Apps aus dem Taunus</span></h1>
-  <div class="intro">
-   <p>Wir bauen Apps für Geld, Vorsorge, Alltag, Familie und Paare. Du kaufst sie einmal, sie laufen auf deinem Handy, und deine Daten bleiben dort. Tipp auf dem Handy eine App an und probier sie aus.</p>
-   <div class="acts"><a class="btn sun" href="#apps">Apps entdecken</a><a class="btn line" href="#testen">Als Tester mitmachen</a></div>
-  </div>
-  <div class="stage">
-   <div class="phone" id="phone">
-    <div class="screen">
-     <div class="sbar"><span id="clock">6:42</span><span>5G ▮▮▮</span></div>
-     <div class="home">
-      <h4 id="greet">Guten Morgen.</h4>
-      <p class="sub">Alles lokal. Alles deins.</p>
-      <div class="icons" id="icons"></div>
-      <div class="dock"><b>Neu:</b> HOTVIBE, das Date-Night-Spiel für Paare. Läuft im Browser.</div>
-     </div>
-     <div class="view" id="view" aria-live="polite"></div>
-    </div>
-   </div>
-  </div>
- </div>
 </header>
 
 <main>
-<section id="apps"><div class="wrap band apps">
- <div>
-  <h2>Neun Apps, jede für eine Sache</h2>
-  <p class="lead">Keine Werbung, kein Konto-Zwang, keine Monatsgebühr. Wähl eine App aus, dann öffnet sie sich auf dem Handy mit Beispieldaten.</p>
-  <div class="filter" role="group" aria-label="Nach Status filtern">
-   <button type="button" data-f="alle" aria-pressed="true">Alle</button>
-   <button type="button" data-f="live" aria-pressed="false">Im Play Store</button>
-   <button type="button" data-f="web" aria-pressed="false">Im Browser</button>
-   <button type="button" data-f="test" aria-pressed="false">Im Test</button>
-   <button type="button" data-f="dev" aria-pressed="false">In Arbeit</button>
-  </div>
-  <ul class="list" id="list"></ul>
- </div>
- <aside class="side" aria-label="Vorschau">
-  <div class="phone" id="phone2"><div class="screen"><div class="sbar"><span>6:42</span><span>5G ▮▮▮</span></div><div class="home"><h4>Vorschau</h4><p class="sub">Wähl links eine App.</p><div class="icons" id="icons2"></div></div><div class="view" id="view2" aria-live="polite"></div></div></div>
-  <p class="cap" id="cap">Alle Ansichten zeigen Beispieldaten.</p>
- </aside>
-</div></section>
-
-<section class="vow band" id="versprechen"><div class="wrap">
- <h2>Was ans Licht kommt</h2>
- <p class="q">Aletheia ist das griechische Wort für Wahrheit, wörtlich: das Unverborgene. Danach haben wir uns benannt, und daran messen wir jede App.</p>
- <div class="grid">
-  <div><h3>Lokal zuerst</h3><p>Deine Einträge liegen auf deinem Handy, nicht auf unseren Servern. Braucht eine App doch einmal das Netz, steht das klar in ihrer Datenschutzerklärung.</p></div>
-  <div><h3>Einmal zahlen</h3><p>Kaufen statt mieten. Du zahlst einmal und behältst die App mit allen Updates. Kostenlose Apps tragen sich über einen fairen Pro-Einmalkauf.</p></div>
-  <div><h3>Klartext</h3><p>Jede App hat eine Anleitung, ein Impressum und eine verständliche Datenschutzerklärung. Deine Mail beantwortet ein Mensch.</p></div>
- </div>
-</div></section>
-
-<section class="band" id="testen"><div class="wrap split">
- <div>
-  <h2>Teste neue Apps, bevor es sie gibt</h2>
-  <p style="margin-top:20px;color:var(--soft);max-width:32em">Neue Apps gehen bei Google Play zuerst in einen geschlossenen Test. Mit deinem Feedback werden sie besser, und du hast sie als Erste.</p>
-  <ol class="steps">
-   <li><div><b>Anmelden</b><span>Trag im Formular die Mail-Adresse deines Google-Play-Kontos ein.</span></div></li>
-   <li><div><b>Einladung annehmen</b><span>Du bekommst einen Link und installierst die Testversion direkt aus dem Play Store.</span></div></li>
-   <li><div><b>14 Tage dabeibleiben</b><span>App installiert lassen, ab und zu öffnen und sagen, was dich stört.</span></div></li>
-  </ol>
- </div>
- <form id="tform" novalidate>
-  <h3>Für den Test anmelden</h3>
-  <label for="t-name">Vorname<input id="t-name" autocomplete="given-name"></label>
-  <label for="t-mail">Mail-Adresse deines Google-Play-Kontos<input id="t-mail" type="email" autocomplete="email" placeholder="name@gmail.com"></label>
-  <label for="t-app">App<select id="t-app"></select></label>
-  <button class="btn" type="submit">Anmeldung per Mail senden</button>
-  <p class="out" id="t-out" aria-live="polite">Wir bereiten eine Mail an Info@alethira.de vor, die du nur noch abschickst.</p>
- </form>
-</div></section>
-
-<section class="about band" id="studio"><div class="wrap split">
- <svg viewBox="0 0 560 420" role="img" aria-label="Eine Lichtung im Taunuswald, Licht fällt zwischen Tannen auf eine Wiese">
-  <rect width="560" height="420" fill="#0f2e25"/>
-  <polygon points="250,0 330,0 400,420 220,420" fill="#ffd84d" opacity=".18"/>
-  <polygon points="300,0 340,0 430,420 350,420" fill="#ffd84d" opacity=".12"/>
-  <ellipse cx="300" cy="380" rx="200" ry="44" fill="#2e6a50"/>
-  <ellipse cx="300" cy="384" rx="120" ry="22" fill="#9fc48a" opacity=".7"/>
-  <g id="firs"></g>
- </svg>
- <div>
-  <h2>Ein Studio in Hofheim am Taunus</h2>
-  <p>Hinter Alethira OS steht Sven Hädrich. Die Apps entstehen aus Alltagsfragen: Wohin ist das Geld diesen Monat geflossen? Reicht der Vorrat, wenn der Strom ausfällt? Wie führe ich ein Fahrtenbuch, das das Finanzamt anerkennt?</p>
-  <p>Wir bauen lieber wenige Apps richtig als viele halb. Und wenn dir eine App fehlt, die dir Arbeit abnehmen würde, schreib uns.</p>
- </div>
-</div></section>
-
-<section class="band contact" id="kontakt"><div class="wrap split">
- <div>
-  <h2>Schreib uns</h2>
-  <p style="margin-top:20px;color:var(--soft)">Fehler gefunden, Idee für eine Funktion, Frage zum Kauf?</p>
-  <p class="mail">Info@alethira.de</p>
-  <div class="faq" style="margin-top:36px">
-   <details><summary>Warum gibt es keine Abos?</summary><p>Eine App, die auf deinem Handy läuft, verursacht uns keine laufenden Serverkosten pro Person. Deshalb zahlst du nur einmal.</p></details>
-   <details><summary>Gibt es die Apps fürs iPhone?</summary><p>Unsere Handy-Apps gibt es im Moment für Android. HOTVIBE läuft im Browser und damit auch auf dem iPhone.</p></details>
-   <details><summary>Wie nehme ich meine Daten aufs neue Handy mit?</summary><p>Über die Sicherungsfunktion in der jeweiligen App. Die Datei bewahrst du selbst auf und spielst sie auf dem neuen Gerät wieder ein.</p></details>
+<section class="hero wrap" aria-labelledby="h1">
+ <div class="head">
+  <h1 id="h1">Apps, die nichts verbergen.</h1>
+  <div class="intro">
+   <p>Ein kleines Studio aus Hofheim am Taunus. Unsere Apps arbeiten auf deinem Handy, kosten einmal statt jeden Monat und zeigen keine Werbung.</p>
+   <div class="acts"><a class="btn" href="https://play.google.com/store/apps/developer?id=Alethira+OS"><svg aria-hidden="true"><use href="#play"/></svg>Alle Apps bei Google Play</a><a class="btn ghost" href="#apps">Apps ansehen</a></div>
   </div>
  </div>
- <form id="cform" novalidate>
-  <h3>Nachricht schreiben</h3>
-  <label for="c-name">Name<input id="c-name" autocomplete="name"></label>
-  <label for="c-topic">Worum geht es?<select id="c-topic"><option>Frage zu einer App</option><option>Fehler melden</option><option>Idee oder Wunsch</option><option>Presse und Kooperation</option></select></label>
-  <label for="c-msg">Nachricht<textarea id="c-msg"></textarea></label>
-  <button class="btn" type="submit">Nachricht per Mail senden</button>
-  <p class="out" id="c-out" aria-live="polite"></p>
- </form>
-</div></section>
+ <div class="stage" role="img" aria-label="Drei Handys mit Haushaltsbuch, Survival Pantry und Sotto">
+  <div class="phones">
+   <div class="dev side" style="--d:.15s"><img src="img/haus-hero.webp" width="540" height="984" alt=""></div>
+   <div class="dev mid"><img src="img/pantry-hero.webp" width="540" height="880" alt=""></div>
+   <div class="dev side" style="--d:.3s"><img src="img/sotto-hero.webp" width="540" height="936" alt=""></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tight" id="apps" aria-labelledby="apps-h">
+ <div class="wrap sec-head">
+  <h2 id="apps-h">Im Play Store</h2>
+  <p>Drei Apps sind fertig und bei Google Play zu haben. Jede löst eine Aufgabe und bleibt dabei auf deinem Gerät.</p>
+ </div>
+</section>
+
+<article class="app haus" aria-labelledby="a-haus">
+ <div class="wrap">
+  <div>
+   <img class="ic" src="img/haus-icon.webp" width="72" height="72" alt="">
+   <h3 id="a-haus">Haushaltsbuch</h3>
+   <p class="lead">Behalte deine Finanzen im Griff, privat, offline und ohne Abo. Lade deinen Kontoauszug, und die App ordnet jede Buchung ein.</p>
+   <ul><li>Kontoauszüge als CSV oder PDF, von Sparkasse bis N26</li><li>Budgets mit Warnung bei 80 % und Prognose zum Monatsende</li><li>Offline-Assistent, der mit deinen echten Zahlen rechnet</li></ul>
+   <div class="buy"><a class="btn" href="https://play.google.com/store/apps/details?id=com.aistudio.haushaltsbuch.kixmpz"><svg aria-hidden="true"><use href="#play"/></svg>Bei Google Play</a><span class="price">5,99 € einmalig</span></div>
+  </div>
+  <div class="shots" tabindex="0" aria-label="Screenshots Haushaltsbuch">
+   <img src="img/haus-0.webp" width="540" height="960" alt="Übersicht mit verfügbarem Budget und Prognose" loading="lazy">
+   <img src="img/haus-1.webp" width="540" height="960" alt="Importierte Buchungen aus dem Kontoauszug" loading="lazy">
+   <img src="img/haus-3.webp" width="540" height="960" alt="Offline-Assistent beantwortet Fragen zum Budget" loading="lazy">
+  </div>
+ </div>
+</article>
+
+<article class="app pantry" aria-labelledby="a-pantry">
+ <div class="wrap">
+  <div>
+   <img class="ic" src="img/pantry-icon.webp" width="72" height="72" alt="">
+   <h3 id="a-pantry">Survival Pantry</h3>
+   <p class="lead">Wie lange kommt deine Familie mit dem aus, was im Keller steht? Survival Pantry rechnet es dir aus.</p>
+   <ul><li>Szenarien für Blackout, Quarantäne, Wasserausfall und Evakuierung</li><li>Jede Packung mit eigenem Haltbarkeitsdatum, Ablaufendes zuerst</li><li>Fragen an den Vorrat, beantwortet ohne Cloud</li></ul>
+   <div class="buy"><a class="btn" href="https://play.google.com/store/apps/details?id=app.kammer.notvorrat"><svg aria-hidden="true"><use href="#play"/></svg>Bei Google Play</a><span class="price">Kostenlos, Pro als Einmalkauf</span></div>
+  </div>
+  <div class="shots" tabindex="0" aria-label="Screenshots Survival Pantry">
+   <img src="img/pantry-0.webp" width="540" height="960" alt="Anzeige: Vorrat reicht acht Tage" loading="lazy">
+   <img src="img/pantry-1.webp" width="540" height="960" alt="Szenario Blackout durchrechnen" loading="lazy">
+   <img src="img/pantry-3.webp" width="540" height="960" alt="Vorratsliste mit Haltbarkeitsdaten" loading="lazy">
+  </div>
+ </div>
+</article>
+
+<article class="app sotto" aria-labelledby="a-sotto">
+ <div class="wrap">
+  <div>
+   <img class="ic" src="img/sotto-icon.webp" width="72" height="72" alt="">
+   <h3 id="a-sotto">Sotto</h3>
+   <p class="lead">Ein Tagebuch, das nur dir gehört. Verschlüsselt auf deinem Handy, ohne Konto, ohne Cloud und ohne KI, die mitliest.</p>
+   <ul><li>Ein Satz am Tag reicht: Stimmung tippen, schreiben, fertig</li><li>Fotos, Schlagworte und Suche in deiner Zeitleiste</li><li>Mit PIN und Fingerabdruck gesperrt</li></ul>
+   <div class="buy"><a class="btn" href="https://play.google.com/store/apps/details?id=app.sotto.diary"><svg aria-hidden="true"><use href="#play"/></svg>Bei Google Play</a><span class="price">Kostenlos, Pro als Einmalkauf</span></div>
+  </div>
+  <div class="shots" tabindex="0" aria-label="Screenshots Sotto">
+   <img src="img/sotto-1.webp" width="540" height="960" alt="Neuer Eintrag mit Stimmung und Leitfrage" loading="lazy">
+   <img src="img/sotto-0.webp" width="540" height="960" alt="Zeitleiste mit Einträgen und Fotos" loading="lazy">
+   <img src="img/sotto-2.webp" width="540" height="960" alt="Jahresrückblick mit Stimmungsverlauf" loading="lazy">
+  </div>
+ </div>
+</article>
+
+<section class="band" aria-labelledby="hv-h">
+ <div class="wrap web">
+  <div class="shot"><img src="img/hotvibe.webp" width="540" height="960" alt="HOTVIBE: Fragekarte „Würdet ihr zusammen kochen, nur bei Kerzenlicht?“" loading="lazy"></div>
+  <div>
+   <span class="tag" style="--c:#ff5468">Im Browser, auch auf dem iPhone</span>
+   <h2 id="hv-h" style="margin-top:18px">HOTVIBE</h2>
+   <p class="lead">Das Date-Night-Spiel für Paare ab 18. Ihr swipt heimlich dieselben Karten und seht am Ende nur, wo ihr beide Ja sagt. Ohne Konto, ohne App-Download.</p>
+   <div class="buy"><a class="btn" href="https://hotvibe.de">Jetzt spielen</a><span class="price">Kostenlos, Session-Pass 2,99 €</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="soon-h">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 id="soon-h">Was als Nächstes kommt</h2>
+   <p>Zwei Apps laufen gerade im geschlossenen Test bei Google Play, drei weitere sind in Arbeit.</p>
+  </div>
+  <ul class="soon">
+   <li><svg aria-hidden="true"><use href="#i-fahrt"/></svg><b>Fahrtenbuch Direkt</b><span class="d">Fahrten erfassen, dienstlich und privat trennen, sauber für das Finanzamt dokumentieren.</span><span class="tag" style="--c:#e0a020">Im Test</span></li>
+   <li><svg aria-hidden="true"><use href="#i-zap"/></svg><b>Party Zap</b><span class="d">Die Quizshow fürs Wohnzimmer: Ein Handy ist der Showmaster, alle anderen spielen per QR-Code mit.</span><span class="tag" style="--c:#e0a020">Im Test</span></li>
+   <li><svg aria-hidden="true"><use href="#i-nimbo"/></svg><b>Nimbo</b><span class="d">Wetter und Kalender in einem Widget, mit einem klaren Satz dazu, was du heute brauchst.</span><span class="tag" style="--c:#8a9aa3">In Arbeit</span></li>
+   <li><svg aria-hidden="true"><use href="#i-rech"/></svg><b>E-Rechnung Direkt</b><span class="d">E-Rechnungen öffnen, prüfen und Belege ablegen, ohne Upload in fremde Clouds.</span><span class="tag" style="--c:#8a9aa3">In Arbeit</span></li>
+   <li><svg aria-hidden="true"><use href="#i-fam"/></svg><b>Familiencockpit</b><span class="d">Termine, Aufgaben und Absprachen der Familie an einem Ort.</span><span class="tag" style="--c:#8a9aa3">In Arbeit</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band vows" id="grundsaetze" aria-labelledby="vow-h">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 id="vow-h">Woran wir jede App messen</h2>
+   <p>Aletheia ist das griechische Wort für Wahrheit, wörtlich: das Unverborgene. Danach heißt das Studio.</p>
+  </div>
+  <div class="grid">
+   <div><h3>Lokal zuerst</h3><p>Deine Einträge liegen auf deinem Handy, nicht auf unseren Servern. Braucht eine App doch einmal das Netz, steht das klar in ihrer Datenschutzerklärung.</p></div>
+   <div><h3>Einmal zahlen</h3><p>Kaufen statt mieten. Du zahlst einmal und behältst die App mit allen Updates. Kostenlose Apps tragen sich über einen fairen Pro-Einmalkauf.</p></div>
+   <div><h3>Klartext</h3><p>Jede App hat eine Anleitung, ein Impressum und eine verständliche Datenschutzerklärung. Deine Mail beantwortet ein Mensch.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="testen" aria-labelledby="test-h">
+ <div class="wrap split">
+  <div>
+   <h2 id="test-h">Teste neue Apps als Erste</h2>
+   <p style="margin-top:20px;color:var(--stone);max-width:32em">Neue Apps gehen bei Google Play zuerst in einen geschlossenen Test. Mit deinem Feedback werden sie besser.</p>
+   <ol class="steps">
+    <li><div><b>Anmelden</b><span>Trag die Mail-Adresse deines Google-Play-Kontos ein.</span></div></li>
+    <li><div><b>Einladung annehmen</b><span>Du bekommst einen Link und installierst die Testversion aus dem Play Store.</span></div></li>
+    <li><div><b>14 Tage dabeibleiben</b><span>App installiert lassen, ab und zu öffnen und sagen, was dich stört.</span></div></li>
+   </ol>
+  </div>
+  <form id="tform" novalidate>
+   <h3>Für den Test anmelden</h3>
+   <label for="t-name">Vorname<input id="t-name" autocomplete="given-name"></label>
+   <label for="t-mail">Mail-Adresse deines Google-Play-Kontos<input id="t-mail" type="email" autocomplete="email" placeholder="name@gmail.com"></label>
+   <label for="t-app">App<select id="t-app"><option>Fahrtenbuch Direkt</option><option>Party Zap</option><option>Alle neuen Apps</option></select></label>
+   <button class="btn" type="submit">Anmeldung per Mail senden</button>
+   <p class="out" id="t-out" aria-live="polite">Wir bereiten eine Mail an Info@alethira.de vor, die du nur noch abschickst.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band studio" aria-labelledby="studio-h">
+ <div class="wrap split">
+  <h2 id="studio-h">Ein Studio in Hofheim am Taunus</h2>
+  <div>
+   <p class="q">Die Apps entstehen aus Alltagsfragen. Wohin ist das Geld diesen Monat geflossen? Reicht der Vorrat, wenn der Strom ausfällt?</p>
+   <p>Hinter Alethira OS steht Sven Hädrich. Wir bauen lieber wenige Apps richtig als viele halb. Wenn dir eine App fehlt, die dir Arbeit abnehmen würde, schreib uns.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="kontakt" aria-labelledby="kontakt-h">
+ <div class="wrap split">
+  <div>
+   <h2 id="kontakt-h">Schreib uns</h2>
+   <p style="margin-top:20px;color:var(--stone)">Fehler gefunden, Idee für eine Funktion, Frage zum Kauf?</p>
+   <a class="mail" href="mailto:Info@alethira.de">Info@alethira.de</a>
+   <div class="faq">
+    <details><summary>Warum gibt es keine Abos?</summary><p>Eine App, die auf deinem Handy läuft, verursacht uns keine laufenden Serverkosten pro Person. Deshalb zahlst du nur einmal.</p></details>
+    <details><summary>Gibt es die Apps fürs iPhone?</summary><p>Unsere Handy-Apps gibt es im Moment für Android. HOTVIBE läuft im Browser und damit auch auf dem iPhone.</p></details>
+    <details><summary>Wie nehme ich meine Daten aufs neue Handy mit?</summary><p>Über die Sicherungsfunktion in der jeweiligen App. Die Datei bewahrst du selbst auf und spielst sie auf dem neuen Gerät wieder ein.</p></details>
+   </div>
+  </div>
+  <form id="cform" novalidate>
+   <h3>Nachricht schreiben</h3>
+   <label for="c-name">Name<input id="c-name" autocomplete="name"></label>
+   <label for="c-topic">Worum geht es?<select id="c-topic"><option>Frage zu einer App</option><option>Fehler melden</option><option>Idee oder Wunsch</option><option>Presse und Kooperation</option></select></label>
+   <label for="c-msg">Nachricht<textarea id="c-msg"></textarea></label>
+   <button class="btn" type="submit">Nachricht per Mail senden</button>
+   <p class="out" id="c-out" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
 </main>
 
-<footer id="impressum"><div class="wrap">
- <div><h3>Impressum</h3><p>Angaben gemäß § 5 DDG<br>Alethira OS, Inhaber Sven Hädrich<br>Eppsteiner Str. 6<br>65719 Hofheim am Taunus<br>Telefon: <a href="tel:+491728912700">0172 8912700</a><br>E-Mail: <a href="mailto:Info@alethira.de">Info@alethira.de</a></p><p style="margin-top:10px">Kleinunternehmer gemäß § 19 UStG, daher keine Umsatzsteuer-Identifikationsnummer.</p><p style="margin-top:10px">Verantwortlich nach § 18 Abs. 2 MStV: Sven Hädrich, Anschrift wie oben.</p></div>
- <div><h3>Datenschutz der Apps</h3><ul id="ds"></ul><h3 style="margin-top:22px" id="datenschutz">Datenschutz dieser Website</h3><p>Verantwortlich ist Alethira OS, Sven Hädrich, Anschrift wie im Impressum. Die Website setzt keine Cookies, kein Tracking und lädt keine Inhalte von Dritten; die Schrift liegt auf diesem Server.</p><p style="margin-top:10px">Gehostet wird sie bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse in Server-Protokollen, um die Seite auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Mehr dazu im <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzhinweis von GitHub</a>.</p><p style="margin-top:10px">Die Formulare senden nichts an uns, sie bereiten nur eine E-Mail in deinem Mail-Programm vor. Schreibst du uns, nutzen wir deine Angaben nur, um zu antworten. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde, in Hessen beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p></div>
- <div><h3>Haftung</h3><p>Unsere Apps sind Hilfsmittel. Budget-, Vorrats- oder Steuerhinweise ersetzen keine fachliche Beratung. Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil.</p></div>
- <div class="end"><span>© 2026 Alethira OS · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span><a href="https://play.google.com/store/apps/developer?id=Alethira+OS">Alethira OS bei Google Play</a></div>
-</div></footer>
+<footer>
+ <div class="wrap">
+  <span>© 2026 Alethira OS, Hofheim am Taunus</span>
+  <nav aria-label="Rechtliches"><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a><a href="https://play.google.com/store/apps/developer?id=Alethira+OS">Alethira OS bei Google Play</a></nav>
+ </div>
+</footer>
 
 <script>
 {
-const PLAY='https://play.google.com/store/apps/developer?id=Alethira+OS';
-const ST={live:['Im Play Store','#2bb673'],web:['Im Browser','#ff5468'],test:['Im Test','#ffb020'],dev:['In Arbeit','#8aa3b8']};
-const HV='https://hotvibe.de';
-const apps=[
- {id:'haus',k:'Haushalt',n:'Haushaltsbuch',full:'Haushaltsbuch: Budget & Konto',s:'live',p:'4,99 € einmalig',d:'Ausgaben erfassen, Budgets pro Kategorie, Kontoauszüge per CSV importieren, Sparziele und PDF-Bericht.',ds:'https://sites.google.com/view/datenschutz-haushaltsbuch',bg:'#f4f7ff',ink:'#16224a',acc:'#2f5bd3',
-  v:()=>`<p class="muted">November</p><div class="big">1.284 €</div><p class="muted" style="margin-bottom:14px">ausgegeben von 1.900 € Budget</p>${[['Lebensmittel',312,400],['Wohnen',720,720],['Mobilität',148,250],['Freizeit',104,200]].map(([k,a,b])=>`<div class="row" style="border:0;padding:0"><span>${k}</span><b>${a} / ${b} €</b></div><div class="bar"><i style="width:${a/b*100}%"></i></div>`).join('')}<div class="card" style="margin-top:12px"><b>Sparziel Urlaub</b><div class="bar"><i style="width:62%;background:#2bb673"></i></div><span class="muted">930 von 1.500 €</span></div>`},
- {id:'hv',k:'HOTVIBE',n:'HOTVIBE',full:'HOTVIBE – Date Night für Paare',s:'web',p:'Kostenlos, Session-Pass 2,99 €',d:'Das Date-Night-Spiel für Paare ab 18: Ihr swipt heimlich dieselben Karten und seht am Ende nur, wo ihr beide Ja sagt. Ohne Konto, im Browser.',ds:'https://app.hotvibe.de/datenschutz',bg:'#1b0f21',ink:'#fff1f3',acc:'#ff5468',
-  v:()=>`<div style="display:flex;justify-content:space-between;align-items:center"><span class="chip" style="background:rgba(255,180,143,.18);color:#ffb48f">Date Night</span><span class="muted">Karte 7 von 20</span></div><div style="margin:18px 0 16px;padding:22px 18px;border-radius:22px;background:linear-gradient(160deg,#3a1530,#24122a);box-shadow:0 18px 40px -18px #000"><p style="color:#ff8db0;font-style:italic;font-weight:600">Würdet ihr …</p><div class="vt" style="font-size:25px;margin:14px 0 30px">zusammen baden – mit Schaum und Wein?</div><span class="muted">Niemand sieht deine Antwort.</span></div><div style="display:flex;justify-content:center;gap:28px"><span style="width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:22px">✕</span><span style="width:64px;height:64px;border-radius:50%;background:#ff5468;display:grid;place-items:center;font-size:26px">♥</span></div>`},
- {id:'pantry',k:'Pantry',n:'Survival Pantry',full:'Survival Pantry',s:'test',p:'Kostenlos, Pro einmalig',d:'Notvorrat im Griff: Was ist da, was läuft ab, wie lange reicht es? Mit Offline-Berater für Vorsorge und Outdoor, in fünf Sprachen.',ds:'https://sites.google.com/view/datenschutz-suvivalpantry',bg:'#f3f6ef',ink:'#1f3b2c',acc:'#3d6b4f',
-  v:()=>`<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="10"/><circle cx="43" cy="43" r="36" fill="none" stroke="#3d6b4f" stroke-width="10" stroke-dasharray="${2*Math.PI*36*.64} 999" transform="rotate(-90 43 43)" stroke-linecap="round"/></svg><div><div class="big">9 Tage</div><span class="muted">reicht dein Vorrat für 2 Personen</span></div></div>${[['Wasser','24 l','ok'],['Reis','4 kg','ok'],['Konserven','18 Dosen','ok'],['Batterien AA','läuft 03/27 ab','#d9822b']].map(([a,b,c])=>`<div class="row"><span>${a}</span><b style="color:${c==='ok'?'inherit':c}">${b}</b></div>`).join('')}<div class="card" style="margin-top:12px"><b>Berater, offline</b><p class="muted" style="margin-top:4px">„Wie mache ich Wasser ohne Strom trinkbar?“</p></div>`},
- {id:'sotto',k:'Sotto',n:'Sotto',full:'Sotto',s:'test',p:'Einmalkauf',d:'Ein ruhiges Tagebuch nur für dich. Schreiben ohne Ablenkung und ohne Cloud-Zwang, in deiner Sprache.',ds:'https://sites.google.com/view/datenschutz-sotto',bg:'#fbf5f7',ink:'#4a1f30',acc:'#b4466a',
-  v:()=>`<p class="muted">Dienstag, 24. November</p><div class="vt" style="font-size:24px;margin-top:6px">Der erste Frost</div><p style="line-height:1.7">Heute Morgen lag Reif auf den Wiesen am Kapellenberg. Ich bin früher los als sonst und hatte den Weg fast für mich allein. Solche Morgen will ich mir merken.</p><p style="margin-top:14px"><span class="chip">ruhig</span> <span class="chip" style="background:#8a6c7a">draußen</span></p><div class="card" style="margin-top:16px;background:#fff"><span class="muted">An diesem Tag vor einem Jahr</span><p style="margin-top:4px">„Erster Glühwein auf dem Markt.“</p></div>`},
- {id:'fahrt',k:'Fahrten',n:'Fahrtenbuch Direkt',full:'Fahrtenbuch Direkt',s:'test',p:'Bald im Play Store',d:'Fahrten automatisch erfassen, dienstlich und privat trennen und sauber für die Steuer dokumentieren.',bg:'#f0f7f5',ink:'#0f3b33',acc:'#12866f',
-  v:()=>`<div class="big">1.236 km</div><p class="muted" style="margin-bottom:12px">dienstlich im November</p>${[['Hofheim → Frankfurt','24 km','Dienst'],['Frankfurt → Hofheim','24 km','Dienst'],['Hofheim → Wiesbaden','31 km','Privat'],['Hofheim → Eschborn','14 km','Dienst']].map(([a,b,c])=>`<div class="row"><span>${a}<br><span class="muted">${b}</span></span><span class="chip" style="${c==='Privat'?'background:#8aa3b8':''}">${c}</span></div>`).join('')}<div class="card" style="margin-top:12px"><b>Fahrt läuft</b><p class="muted">seit 12 Minuten, 9,4 km</p></div>`},
- {id:'zap',k:'Party Zap',n:'Party Zap',full:'Party Zap – Die Quiz Show',s:'test',p:'Bald im Play Store',d:'Die Quizshow fürs Wohnzimmer: Ein Handy ist der Showmaster, alle anderen spielen per QR-Code im Browser mit.',ds:'https://sites.google.com/view/datenschutz-partyzap/startseite',bg:'#140a26',ink:'#fff',acc:'#ff2d9a',
-  v:()=>`<div style="display:flex;justify-content:space-between"><span class="chip">Runde 2 · Erdkunde</span><b style="color:#ffe14d">0:08</b></div><div class="vt" style="margin-top:16px;font-size:21px">Welcher Fluss fließt durch Hofheim am Taunus?</div>${['Der Main','Der Schwarzbach','Die Nidda','Die Weil'].map((a,i)=>`<button class="pill" data-ok="${i===1}">${a}</button>`).join('')}<p class="muted" style="margin-top:12px;color:#21e6d8;opacity:1" id="zapr">Tipp eine Antwort an.</p>`},
- {id:'nimbo',k:'Nimbo',n:'Nimbo',full:'Nimbo',s:'dev',p:'In Arbeit',d:'Wetter und Kalender in einem Widget, mit einem klaren Satz dazu, was du heute brauchst.',bg:'#eef6ff',ink:'#0e2c4a',acc:'#4aa3ff',
-  v:()=>`<div class="card" style="background:#4aa3ff;color:#fff"><div style="display:flex;justify-content:space-between;align-items:end"><div class="big">7°</div><span>Hofheim</span></div><p style="margin-top:8px;font-weight:650">Ab 15 Uhr Regen. Nimm den Schirm mit.</p></div>${[['08:30','Zahnarzt'],['15:00','Elternabend'],['18:30','Training, draußen']].map(([t,a])=>`<div class="row"><b>${t}</b><span>${a}</span></div>`).join('')}<p class="muted" style="margin-top:10px">Das Training um 18:30 fällt in den Regen.</p>`},
- {id:'rech',k:'Rechnung',n:'E-Rechnung Direkt',full:'E-Rechnung Direkt',s:'dev',p:'In Arbeit',d:'E-Rechnungen öffnen, prüfen und Belege ablegen, direkt auf dem Handy und ohne Upload in fremde Clouds.',bg:'#f2f4fa',ink:'#1b2546',acc:'#25335e',
-  v:()=>`<div class="card"><span class="muted">XRechnung</span><div class="vt" style="margin:4px 0">Stadtwerke Hofheim</div><div class="big" style="font-size:30px">86,40 €</div><p class="muted">fällig am 05.12.2026</p></div>${[['Format gültig','✓'],['Pflichtangaben vollständig','✓'],['Steuersatz 19 %','✓'],['IBAN neu für diesen Absender','Prüfen']].map(([a,b])=>`<div class="row"><span>${a}</span><b style="color:${b==='✓'?'#1f9e5a':'#d9822b'}">${b}</b></div>`).join('')}`},
- {id:'fam',k:'Familie',n:'Familiencockpit',full:'Familiencockpit',s:'dev',p:'In Arbeit',d:'Termine, Aufgaben und Absprachen der Familie an einem Ort.',bg:'#fff6ef',ink:'#4a2410',acc:'#ff8a3d',
-  v:()=>`<div class="vt">Heute</div>${[['15:30','Lea vom Turnen abholen','Papa'],['17:00','Einkauf Wochenende','Mama'],['19:00','Müll raus','Tim']].map(([t,a,w])=>`<div class="card"><b>${t}</b> ${a}<br><span class="chip" style="margin-top:6px">${w}</span></div>`).join('')}<p class="muted">Morgen: Elternsprechtag, 16:00</p>`}
-];
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon=a=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${a.id}"/></svg>`;
-const $=id=>document.getElementById(id);
-const phone2=$('phone2');
-const phones=[['phone','icons','view'],['phone2','icons2','view2']].map(a=>a.map($)).map(([p,i,v])=>({p,i,v}));
-const open=(ph,a)=>{ph.v.style.setProperty('--vbg',a.bg);ph.v.style.setProperty('--vink',a.ink);ph.v.style.setProperty('--acc',a.acc);ph.v.innerHTML=`<div class="vh"><button class="back" type="button">‹ Start</button><span class="muted">${esc(a.n)}</span></div>${a.v()}<p class="note">Beispieldaten</p>`;ph.p.classList.add('open');ph.v.scrollTop=0};
-phones.forEach(ph=>{
- ph.i.innerHTML=apps.map(a=>`<button type="button" data-id="${a.id}">${icon(a)}<span>${esc(a.k)}</span></button>`).join('');
- ph.i.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(ph,apps.find(a=>a.id===b.dataset.id))});
- ph.v.addEventListener('click',e=>{
-  if(e.target.closest('.back')){ph.p.classList.remove('open');return}
-  const z=e.target.closest('.pill');if(z){ph.v.querySelectorAll('.pill').forEach(x=>x.classList.add(x.dataset.ok==='true'?'ok':'no'));ph.v.querySelector('#zapr').textContent=z.dataset.ok==='true'?'Richtig! +300 Punkte und eine Sabotage-Karte.':'Knapp daneben. Es ist der Schwarzbach.'}
- });
-});
-const list=document.getElementById('list');
-let cur='haus';
-const render=f=>{list.innerHTML=apps.filter(a=>f==='alle'||a.s===f).map(a=>`<li><button class="item" type="button" data-id="${a.id}" aria-current="${a.id===cur}" style="--c:${ST[a.s][1]}">${icon(a)}<b>${esc(a.full)}</b><span class="st">${ST[a.s][0]}</span><span class="d">${esc(a.d)} <strong style="color:var(--ink);white-space:nowrap">${esc(a.p)}</strong></span></button></li>`).join('')};
-const cap=document.getElementById('cap');
-const pick=id=>{cur=id;const a=apps.find(x=>x.id===id);open(phones[1],a);list.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-current',x.dataset.id===id));cap.innerHTML=a.s==='live'?`Beispieldaten. <a href="${PLAY}">Im Play Store laden</a>`:a.s==='web'?`Beispielkarte. <a href="${HV}">Jetzt im Browser spielen</a>`:a.s==='test'?`Beispieldaten. <a href="#testen" data-t="${esc(a.full)}">Diese App testen</a>`:'Beispieldaten. Diese App ist in Arbeit.'};
-list.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;pick(b.dataset.id);if(innerWidth<980)phone2.scrollIntoView({behavior:'smooth',block:'center'})});
-document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
-render('alle');pick('haus');
-const sel=document.getElementById('t-app');
-sel.innerHTML=apps.filter(a=>a.s==='test').map(a=>`<option>${esc(a.full)}</option>`).join('')+'<option>Alle neuen Apps</option>';
-cap.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)sel.value=t.dataset.t});
-document.getElementById('ds').innerHTML=apps.filter(a=>a.ds).map(a=>`<li><a href="${a.ds}">${esc(a.full)}</a></li>`).join('');
-let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
-const fir=(x,y,h,c)=>`<path d="M${x} ${y-h}L${x+h*.28} ${y-h*.45}H${x+h*.14}L${x+h*.34} ${y}H${x-h*.34}L${x-h*.14} ${y-h*.45}H${x-h*.28}Z" fill="${c}"/>`;
-let f='';for(let i=0;i<26;i++){const x=r()*560;if(x>170&&x<430)continue;f+=fir(x,330+r()*60,120+r()*140,i%3?'#173f32':'#0b241c')}
-for(let i=0;i<12;i++){const x=r()*560;if(x>200&&x<400)continue;f+=fir(x,400+r()*20,160+r()*120,'#081a14')}
-document.getElementById('firs').innerHTML=f;
 const mail=(subj,body)=>'mailto:Info@alethira.de?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-const done=(id,href)=>{const o=document.getElementById(id);o.textContent='Deine Mail ist vorbereitet. ';const l=document.createElement('a');l.href=href;l.textContent='Im Mail-Programm öffnen';o.append(l);o.append('. Klappt das nicht, schreib direkt an Info@alethira.de.')};
-document.getElementById('tform').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('t-name').value.trim(),m=document.getElementById('t-mail').value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(m)){document.getElementById('t-out').textContent='Trag deinen Vornamen und eine gültige Mail-Adresse ein.';return}done('t-out',mail('Testanmeldung: '+sel.value,`Hallo Alethira-Team,\n\nich möchte ${sel.value} testen.\n\nName: ${n}\nGoogle-Play-Konto: ${m}`))});
-document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('c-msg').value.trim();if(!m){document.getElementById('c-out').textContent='Schreib zuerst deine Nachricht.';return}const n=document.getElementById('c-name').value.trim();done('c-out',mail(document.getElementById('c-topic').value,m+(n?'\n\n'+n:'')))});
-const ck=()=>{const d=new Date(),H=d.getHours();$('greet').textContent=H<5||H>=22?'Gute Nacht.':H<11?'Guten Morgen.':H<18?'Guten Tag.':'Guten Abend.';document.getElementById('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};ck();setInterval(ck,30000);
+const $=id=>document.getElementById(id);
+const done=(id,href)=>{const o=$(id);o.textContent='Deine Mail ist vorbereitet. ';const l=document.createElement('a');l.href=href;l.textContent='Im Mail-Programm öffnen';o.append(l,'. Klappt das nicht, schreib direkt an Info@alethira.de.');location.href=href};
+$('tform').addEventListener('submit',e=>{e.preventDefault();const n=$('t-name').value.trim(),m=$('t-mail').value.trim(),a=$('t-app').value;if(!n||!/^\S+@\S+\.\S+$/.test(m)){$('t-out').textContent='Trag deinen Vornamen und eine gültige Mail-Adresse ein.';return}done('t-out',mail('Testanmeldung: '+a,`Hallo Alethira-Team,\n\nich möchte ${a} testen.\n\nName: ${n}\nGoogle-Play-Konto: ${m}`))});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const m=$('c-msg').value.trim();if(!m){$('c-out').textContent='Schreib zuerst deine Nachricht.';return}const n=$('c-name').value.trim();done('c-out',mail($('c-topic').value,m+(n?'\n\n'+n:'')))});
+if(location.hash==='#impressum')location.replace('impressum/');
+if(location.hash==='#datenschutz')location.replace('datenschutz/');
 }
 </script>
 </body>
