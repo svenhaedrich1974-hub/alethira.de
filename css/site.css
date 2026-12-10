@@ -73,6 +73,8 @@ img{display:block;max-width:100%;height:auto}
 .app.pantry{--bg:#111613;--fg:#f3efe4;--mute:#b4b8ad;--acc:#f0b43c}
 .app.sotto{--bg:#f4ece0;--fg:#2c211b;--mute:#6f6157;--acc:#a8641f}
 .app.pantry .btn:hover{color:#111613}
+.app.zap{--bg:#1a0f2e;--fg:#f4efff;--mute:#b9aed3;--acc:#21e6d8}
+.app.zap .btn:hover{color:#1a0f2e}
 
 /* Browser-App */
 .web{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
