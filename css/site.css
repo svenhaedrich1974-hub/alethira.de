@@ -75,6 +75,7 @@ img{display:block;max-width:100%;height:auto}
 .app.pantry .btn:hover{color:#111613}
 .app.zap{--bg:#1a0f2e;--fg:#f4efff;--mute:#b9aed3;--acc:#21e6d8}
 .app.zap .btn:hover{color:#1a0f2e}
+.app.fahrt{--bg:#e4f2ed;--fg:#10302a;--mute:#4f6b64;--acc:#12866f}
 
 /* Browser-App */
 .web{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
