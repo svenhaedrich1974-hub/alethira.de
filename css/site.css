@@ -93,6 +93,19 @@ img{display:block;max-width:100%;height:auto}
 .soon b{font-weight:700;font-stretch:85%;font-size:22px;line-height:1.1}
 .soon span.d{color:var(--stone)}
 .soon .tag{justify-self:end}
+.game{margin-top:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:radial-gradient(120% 90% at 0 0,#1d2a44 0,#0b1220 60%);color:#efe6d2;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #3a3220 inset,0 40px 80px -50px rgba(10,15,30,.8)}
+.game .txt{padding:clamp(30px,4vw,60px)}
+.game h3{margin-top:22px;font-size:clamp(28px,3vw,40px);font-stretch:85%;line-height:1.05}
+.game .clock{display:block;margin-bottom:6px;font-size:clamp(64px,8vw,108px);font-weight:300;font-stretch:75%;line-height:.9;letter-spacing:.02em;color:#d8b25a;text-shadow:0 0 28px rgba(216,178,90,.35)}
+.game .lead{margin-top:16px;color:#d9cfbb;max-width:30em}
+.game ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:#b9b1a0}
+.game li{display:flex;gap:12px}
+.game li::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:#d8b25a;margin-top:.62em}
+.game .plat{margin-top:24px;font-weight:600;color:#efe6d2}
+.game .pics{position:relative;display:grid;grid-template-rows:1fr 1fr;gap:3px;background:#3a3220}
+.game .pics img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.game .note{position:absolute;left:18px;top:16px;font-size:13px;color:#efe6d2;background:rgba(5,8,15,.6);padding:4px 10px;border-radius:999px}
+@media(max-width:980px){.game{grid-template-columns:minmax(0,1fr)}.game .pics{order:-1;grid-template-rows:none}.game .pics img{aspect-ratio:16/9;height:auto}}
 
 /* Grundsätze */
 .vows{background:var(--paper)}
